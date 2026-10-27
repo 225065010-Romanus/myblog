@@ -1,0 +1,9 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  <h1>{{ post.title }}</h1>
+  <p class="text-muted">By {{ post.author }} · {{ post.date_posted|date:"j M Y" }}</p>
+  <div>{{ post.content|linebreaks }}</div>
+  {% if user == post.author %}<a href="{% url 'post_update' post.pk %}">Edit</a> · {% endif %}
+  <a href="{% url 'post_list' %}">← Back</a>
+{% endblock %}
